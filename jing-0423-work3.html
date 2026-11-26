@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: clamp(16px, 5vw, 48px) 12px;
+            background-color: #E6F3FF;
+            color: #203438;
+            font: 1rem/1.75 "Microsoft YaHei", "PingFang SC", sans-serif;
+            text-align: center;
+        }
+
+        .page {
+            display: inline-block;
+            background-color: #E6F3FF;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 0.65em;
+            line-height: 1.25;
+            font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+            font-weight: 700;
+        }
+
+        p { margin: 0 0 0.8rem; }
+        p:last-child { margin-bottom: 0; }
+        p::first-letter { font-weight: 700; }
+        div::first-line { letter-spacing: 0.02em; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 40px 46px;
+            color: #fbf6e8;
+            background: #183c46;
+        }
+
+        .club-name {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+            color: #f0d4a2;
+            font-size: 0.9375rem;
+        }
+
+        h1 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 12px;
+            font-size: clamp(2.2rem, 7vw, 3.6rem);
+            letter-spacing: 0.035em;
+        }
+
+        .english-name {
+            position: relative;
+            z-index: 1;
+            font: 1.2rem/1.4 Georgia, serif;
+            color: #e7e5ce;
+        }
+
+        /* 用 CSS 画出纸页、书脊和封面上的弦纹。 */
+        .book {
+            position: absolute;
+            top: 42px;
+            right: 64px;
+            width: 148px;
+            height: 179px;
+            border-radius: 5px 9px 9px 5px;
+            transform: rotate(14deg);
+            background: linear-gradient(90deg, #9c6948 13px, #c6956d 13px 16px, #dfb786 16px);
+            box-shadow: 5px 6px #f5e5c8, 9px 10px #937353, 22px 22px 28px #102a3399;
+        }
+
+        .book::before {
+            position: absolute;
+            inset: 20px 18px 20px 31px;
+            border: 1px solid #9d6a45;
+            background: repeating-linear-gradient(90deg, transparent 0 8px, #9d6a4580 8px 9px) center / 58px 72px no-repeat;
+            content: "";
+        }
+
+        .book::after {
+            position: absolute;
+            left: 44px;
+            bottom: 34px;
+            width: 68px;
+            height: 18px;
+            border-top: 1px solid #9d6a45;
+            border-radius: 50%;
+            transform: rotate(-15deg);
+            content: "";
+        }
+
+        .section {
+            padding: 30px 46px;
+            border-bottom: 1px solid #c6dae6;
+        }
+
+        h2, h3, h4 { font-size: 1.45rem; }
+
+        p#intro {
+            margin-top: 20px;
+            padding: 12px 15px;
+            border-left: 4px solid #46798c;
+            background-color: #f8fcff;
+            color: #214f60;
+            font-size: 1.0625rem;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border: 1px solid #b7cfdb;
+            border-collapse: collapse;
+            background-color: #f8fcff;
+        }
+
+        th, td {
+            padding: 10px 14px;
+            border: 1px solid #b7cfdb;
+            text-align: left;
+        }
+
+        th { background-color: #cce2ee; }
+        div table a { font-weight: 700; text-underline-offset: 0.2em; }
+
+        a:link { color: #14536b; }
+        a:visited { color: #59425e; }
+        a:hover { text-decoration-thickness: 2px; }
+        a:active { color: #912f22; }
+        a:focus-visible { outline: 2px solid #2c5577; outline-offset: 4px; }
+
+        .link-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .link-list a {
+            display: inline-block;
+            padding: 9px 14px;
+            border: 1px solid;
+            border-radius: 4px;
+            font-weight: 700;
+            text-underline-offset: 0.2em;
+        }
+
+        a.red { background-color: #fcf0e9; border-color: #b76c59; }
+        a.red:link { color: #823c2d; }
+        a.blue { background-color: #d7ebf9; border-color: #5791ad; }
+        a.blue:link { color: #174b66; }
+        .link-list a:active { color: #912f22; }
+
+        .notice {
+            padding: 28px 46px 34px;
+            color: #f8faf5;
+            background-color: #183c46;
+        }
+
+        .notice h4 { color: #f0d4a2; }
+        .notice p { margin-bottom: 0.65rem; }
+        .notice p:last-child { margin-bottom: 0; }
+
+        @media (max-width: 620px) {
+            .hero, .section, .notice { padding-left: 24px; padding-right: 24px; }
+            .book {
+                top: 58px;
+                right: 30px;
+                width: 96px;
+                height: 122px;
+            }
+            .book::before { inset: 14px 11px 14px 24px; background-size: 30px 49px; }
+            .book::after { left: 31px; bottom: 28px; width: 45px; height: 12px; }
+            th, td { padding: 8px 9px; }
+        }
+
+        @media (max-width: 420px) {
+            .book { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="hero">
+            <div class="club-name">古韵新声古筝社团招新</div>
+            <h1>手工书皮<br>制作工作坊</h1>
+            <p class="english-name" lang="en">Handmade Book Cover</p>
+            <div class="book" aria-hidden="true"></div>
+        </div>
+
+        <div class="section">
+            <h2 id="intro">给第一本琴谱做个封面</h2>
+            <p>量一量琴谱的尺寸，压出几道折痕，就能用一张纸做出可拆换的书皮。古韵新声古筝社团准备了牛皮纸和布纹纸，欢迎来给常翻的谱本做个新封面。</p>
+            <p>现场的 craft 示范会从选纸讲到收边。书皮做好后，可以在封面写下想学的第一首曲子，再听社员弹一段古筝。</p>
+            <p id="intro">报名提示｜零基础也可以参加。建议带一本琴谱或笔记本，方便现场试包。</p>
+        </div>
+
+        <div class="section">
+            <h3>报名及材料领取</h3>
+            <table>
+                <tr>
+                    <th scope="col">材料名称</th>
+                    <th scope="col">用途</th>
+                    <th scope="col">领取方式</th>
+                </tr>
+                <tr>
+                    <td>牛皮纸</td>
+                    <td>折叠书皮</td>
+                    <td><a href="#notice">签到后领取</a></td>
+                </tr>
+                <tr>
+                    <td>布纹纸</td>
+                    <td>装饰书脊</td>
+                    <td>材料台自选</td>
+                </tr>
+                <tr>
+                    <td>书签棉线</td>
+                    <td>标记琴谱页</td>
+                    <td>材料台自选</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>社团链接</h3>
+            <div class="link-list">
+                <a class="red" href="https://jingxianzhen8-ctrl.github.io/jing-0423-work2/jing-0423-work2.html#showcase">查看往期活动照片</a>
+                <a class="blue" href="https://jingxianzhen8-ctrl.github.io/jing-0423-work2/jing-0423-work2.html#activities">在线咨询活动详情</a>
+            </div>
+        </div>
+
+        <div class="notice" id="notice">
+            <h4>现场公告</h4>
+            <p>到场后先在签到台登记，再领取一份基础材料。<br>剪刀、直尺和压痕工具可在现场借用。</p>
+            <p>没有带谱本的同学可以用现场的练习纸试折。</p>
+            <p>离场前请归还工具，将剩余纸料放回材料台。</p>
+        </div>
+    </div>
+</body>
+</html>
